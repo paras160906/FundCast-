@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FundCast Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0B0E11;
+            --surface-color: #141920;
+            --text-color: #E8EAED;
+            --muted-text: #7A8290;
+            --teal: #5EEAD4;
+            --border: #2A2F38;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+        }
+        .serif { font-family: 'Newsreader', serif; }
+        .mono { font-family: 'IBM Plex Mono', monospace; }
+        .hero {
+            position: relative;
+            height: 80vh;
+            background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLvnDOwQNN_koc0qIisz-pdXWQ7QOrUU9kqFv13N0ck5Dk7jQbEbt8Yan2lkGOwmVl0eJX_qQSGRQ8AYrPMOpzotUwX9z3MqqIDtVwtbqQxYB6tV8IRujqOcNp5CxlOaN4gNxI1jpngD0K2naop373aym0B2LyFuZ5FGuis50itl0h5O6UnAy0EVMJHUzp3c3WnLHrAFkIB9EhrmyNXqf3vZ9H48wfVlcN_aduIm5M49tRIRDCiDh_wet49r');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-content {
+            position: absolute;
+            top: 48px;
+            left: 48px;
+            max-width: 500px;
+        }
+        .btn-teal {
+            border: 1px solid var(--teal);
+            color: var(--teal);
+            padding: 12px 24px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+        }
+        .btn-teal:hover {
+            background: rgba(94, 234, 212, 0.1);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            padding: 80px 48px;
+        }
+    </style>
+</head>
+<body>
+    <header class="p-6 border-b border-[#2A2F38] flex justify-between items-center">
+        <div class="text-xl font-bold tracking-tighter uppercase serif">FundCast</div>
+        <nav class="flex gap-8 text-sm uppercase tracking-widest text-[#7A8290]">
+            <a href="#" class="hover:text-[#5EEAD4]">Models</a>
+            <a href="#" class="hover:text-[#5EEAD4]">Scenarios</a>
+            <a href="#" class="hover:text-[#5EEAD4]">Signals</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="serif text-4xl mb-4 leading-tight">Stop guessing.<br>Start planning probabilistically.</h1>
+            <p class="text-[#7A8290] mb-8 text-lg">FundCast turns your financial goal into thousands of possible futures — so you can understand your probability of success before you invest.</p>
+            <button class="btn-teal mono">Create Your Goal</button>
+        </div>
+    </section>
+
+    <section class="feature-grid">
+        <div>
+            <div class="mono text-[#5EEAD4] text-xs mb-4">MONTE CARLO</div>
+            <p class="text-sm leading-relaxed text-[#7A8290]">Simulate thousands of market conditions to find the true mathematical range of your portfolio's performance.</p>
+        </div>
+        <div>
+            <div class="mono text-[#5EEAD4] text-xs mb-4">GLIDE PATH</div>
+            <p class="text-sm leading-relaxed text-[#7A8290]">Dynamic asset allocation that shifts based on your specific time horizon and shifting probability of success.</p>
+        </div>
+        <div>
+            <div class="mono text-[#5EEAD4] text-xs mb-4">STRESS TEST</div>
+            <p class="text-sm leading-relaxed text-[#7A8290]">Instantly see how historic market crashes or custom inflation spikes would impact your long-term solvency.</p>
+        </div>
+    </section>
+
+    <footer class="p-12 border-t border-[#2A2F38] text-center">
+        <div class="mono text-[10px] text-[#7A8290] tracking-[0.2em] uppercase">Precision Core V1 // Strat_OS stable</div>
+    </footer>
+</body>
+</html>

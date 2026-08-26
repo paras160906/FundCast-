@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 22% 6%;
+    --foreground: 156 12% 88%;
+  }
+
+  body {
+    background-color: #0B0E11;
+    color: #dde4e1;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+}
+
+/* Hairline border transitions 100ms linear */
+.instrument-border {
+  border-color: #2A2F38;
+  transition: border-color 100ms linear;
+}
+
+.instrument-border:hover,
+.instrument-border:focus,
+.instrument-border:focus-within {
+  border-color: #5EEAD4;
+}
+
+/* Range input slider thumb styling: Grows 1px on drag start */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #2A2F38;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #5EEAD4;
+  border-radius: 0px;
+  cursor: pointer;
+  transition: transform 100ms linear;
+}
+
+input[type='range']:active::-webkit-slider-thumb {
+  transform: scale(1.15); /* Grows 1px on drag start */
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #5EEAD4;
+  border-radius: 0px;
+  cursor: pointer;
+  border: none;
+  transition: transform 100ms linear;
+}
+
+input[type='range']:active::-moz-range-thumb {
+  transform: scale(1.15);
+}

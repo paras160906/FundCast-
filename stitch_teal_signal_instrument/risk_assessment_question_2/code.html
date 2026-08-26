@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Risk Assessment - Q2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#ffefd7",
+                        "surface-container": "#1a211f",
+                        "primary-container": "#5eead4",
+                        "tertiary-fixed": "#ffdea5",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "surface-container-high": "#252b2a",
+                        "surface-dim": "#0e1513",
+                        "on-primary-fixed": "#00201b",
+                        "on-primary": "#003730",
+                        "on-secondary-container": "#5b3800",
+                        "inverse-on-surface": "#2b3230",
+                        "surface-container-low": "#161d1b",
+                        "on-error": "#690005",
+                        "inverse-primary": "#006b5e",
+                        "outline-variant": "#3c4946",
+                        "on-secondary-fixed": "#2a1700",
+                        "surface-variant": "#2f3634",
+                        "on-tertiary": "#412d00",
+                        "on-tertiary-fixed": "#261900",
+                        "inverse-surface": "#dde4e1",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-surface": "#dde4e1",
+                        "secondary-container": "#ee9800",
+                        "surface-container-lowest": "#090f0e",
+                        "outline": "#859490",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#4ddcc6",
+                        "on-surface-variant": "#bbcac5",
+                        "secondary-fixed": "#ffddb8",
+                        "tertiary-fixed-dim": "#f0bf60",
+                        "surface-tint": "#4ddcc6",
+                        "surface-bright": "#343b39",
+                        "on-background": "#dde4e1",
+                        "on-primary-container": "#00675b",
+                        "on-tertiary-container": "#775600",
+                        "primary-fixed": "#6ef9e2",
+                        "primary": "#b5fff0",
+                        "on-secondary": "#472a00",
+                        "secondary": "#ffb95f",
+                        "background": "#0e1513",
+                        "surface-container-highest": "#2f3634",
+                        "tertiary-container": "#ffcd6c",
+                        "surface": "#0e1513",
+                        "on-primary-fixed-variant": "#005047"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "spacing": {
+                        "element-gap": "12px",
+                        "module-margin": "20px",
+                        "gutter": "1px",
+                        "unit": "4px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["IBM Plex Sans"],
+                        "data-mono": ["IBM Plex Sans"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "headline-sm": ["Newsreader"],
+                        "headline-lg": ["Newsreader"],
+                        "body-md": ["IBM Plex Sans"],
+                        "hero-num": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", { "lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "hero-num": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0B0E11; /* Enforcing pure dark base */
+            color: #dde4e1;
+            font-family: 'IBM Plex Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Overriding borders for technical aesthetic */
+        .border-outline-variant {
+            border-color: #2A2F38;
+        }
+        .bg-surface-container {
+            background-color: #141920;
+        }
+        .option-button:hover {
+            border-color: #5EEAD4;
+            color: #5EEAD4;
+            background-color: rgba(94, 234, 212, 0.05);
+        }
+        .option-button:active {
+            background-color: rgba(94, 234, 212, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 w-full h-[2px] bg-surface-container-high z-50">
+<div class="h-full bg-primary-container" style="width: 66%;"></div>
+</div>
+<!-- Main Content Container -->
+<main class="w-full max-w-lg px-container-padding py-16 flex flex-col gap-12 relative z-10">
+<!-- Header / Question -->
+<header class="flex flex-col gap-4 text-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">
+                Assessment 02/03
+            </span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+                What matters more?
+            </h1>
+</header>
+<!-- Options Form -->
+<form class="flex flex-col gap-4 w-full">
+<button class="option-button w-full text-left py-4 px-6 bg-transparent border border-outline-variant transition-colors duration-150 flex items-center justify-between group" type="button">
+<span class="font-data-mono text-data-mono text-on-surface group-hover:text-primary-container transition-colors duration-150">
+                    Protecting my money
+                </span>
+<span class="font-data-mono text-label-caps text-outline group-hover:text-primary-container transition-colors duration-150">
+                    A
+                </span>
+</button>
+<button class="option-button w-full text-left py-4 px-6 bg-transparent border border-outline-variant transition-colors duration-150 flex items-center justify-between group" type="button">
+<span class="font-data-mono text-data-mono text-on-surface group-hover:text-primary-container transition-colors duration-150">
+                    Balance between safety and growth
+                </span>
+<span class="font-data-mono text-label-caps text-outline group-hover:text-primary-container transition-colors duration-150">
+                    B
+                </span>
+</button>
+<button class="option-button w-full text-left py-4 px-6 bg-transparent border border-outline-variant transition-colors duration-150 flex items-center justify-between group" type="button">
+<span class="font-data-mono text-data-mono text-on-surface group-hover:text-primary-container transition-colors duration-150">
+                    Maximizing long-term growth
+                </span>
+<span class="font-data-mono text-label-caps text-outline group-hover:text-primary-container transition-colors duration-150">
+                    C
+                </span>
+</button>
+</form>
+<!-- Navigation Context (Optional, mostly hidden in transactional flows, but adding back button for UX) -->
+<div class="mt-8 flex justify-center">
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface flex items-center gap-2 transition-colors duration-150 uppercase tracking-widest" type="button">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                Previous
+            </button>
+</div>
+</main>
+<!-- Subtle Background Elements for 'Instrument' Feel -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none opacity-20 z-0 flex flex-col justify-between">
+<!-- Horizontal Grid Lines -->
+<div class="w-full h-px border-t border-outline-variant border-dashed mt-[20vh]"></div>
+<div class="w-full h-px border-t border-outline-variant border-dashed mb-[20vh]"></div>
+</div>
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none opacity-10 z-0 flex justify-between">
+<!-- Vertical Grid Lines -->
+<div class="h-full w-px border-l border-outline-variant border-dashed ml-[10vw]"></div>
+<div class="h-full w-px border-r border-outline-variant border-dashed mr-[10vw]"></div>
+</div>
+</body></html>

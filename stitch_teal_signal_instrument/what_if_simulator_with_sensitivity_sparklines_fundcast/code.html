@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FundCast - What-if Simulator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#0e1513",
+                        "surface-container-low": "#161d1b",
+                        "tertiary-fixed-dim": "#f0bf60",
+                        "primary-fixed": "#6ef9e2",
+                        "surface-dim": "#0e1513",
+                        "on-primary-fixed": "#00201b",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#bbcac5",
+                        "secondary-fixed": "#ffddb8",
+                        "inverse-primary": "#006b5e",
+                        "primary-fixed-dim": "#4ddcc6",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdea5",
+                        "on-background": "#dde4e1",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "surface-bright": "#343b39",
+                        "on-secondary": "#472a00",
+                        "on-tertiary": "#412d00",
+                        "inverse-surface": "#dde4e1",
+                        "primary": "#b5fff0",
+                        "on-secondary-container": "#5b3800",
+                        "tertiary-container": "#ffcd6c",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "primary-container": "#5eead4",
+                        "on-secondary-fixed": "#2a1700",
+                        "inverse-on-surface": "#2b3230",
+                        "outline": "#859490",
+                        "secondary": "#ffb95f",
+                        "surface-tint": "#4ddcc6",
+                        "background": "#0e1513",
+                        "surface-container-lowest": "#090f0e",
+                        "outline-variant": "#3c4946",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#261900",
+                        "surface-container-high": "#252b2a",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "secondary-container": "#ee9800",
+                        "surface-container-highest": "#2f3634",
+                        "on-error": "#690005",
+                        "on-surface": "#dde4e1",
+                        "on-primary-container": "#00675b",
+                        "on-primary-fixed-variant": "#005047",
+                        "surface-variant": "#2f3634",
+                        "tertiary": "#ffefd7",
+                        "on-primary": "#003730",
+                        "surface-container": "#1a211f",
+                        "on-tertiary-container": "#775600",
+                        "system-base": "#0B0E11",
+                        "system-surface": "#141920",
+                        "system-border": "#2A2F38",
+                        "system-teal": "#5EEAD4",
+                        "system-amber": "#FCD34D"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "4px",
+                        "lg": "4px",
+                        "xl": "4px",
+                        "full": "4px"
+                    },
+                    "spacing": {
+                        "element-gap": "12px",
+                        "unit": "4px",
+                        "module-margin": "20px",
+                        "gutter": "1px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["IBM Plex Sans"],
+                        "headline-sm": ["Newsreader"],
+                        "label-caps": ["IBM Plex Sans"],
+                        "data-mono": ["IBM Plex Sans"],
+                        "hero-num": ["Newsreader"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "headline-lg": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "label-caps": ["11px", { "lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "hero-num": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0B0E11;
+            color: #dde4e1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Slider Style */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 8px;
+            border-radius: 0;
+            background: #5EEAD4;
+            cursor: pointer;
+            margin-top: -7px;
+            border: 1px solid #141920;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 1px;
+            cursor: pointer;
+            background: #2A2F38;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md antialiased selection:bg-system-teal selection:text-system-base">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface border-b border-outline-variant docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-container-padding h-14">
+<div class="flex items-center gap-8">
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary tracking-tighter">FundCast</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Models</a>
+<a class="font-label-caps text-label-caps uppercase text-primary border-b-2 border-primary pb-1 opacity-80" href="#">Scenarios</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Signals</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-primary transition-colors duration-150" href="#">Audit</a>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-colors duration-150"><span class="material-symbols-outlined">settings</span></button>
+<button class="hover:text-primary transition-colors duration-150"><span class="material-symbols-outlined">account_circle</span></button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow p-container-padding">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter bg-system-border border border-system-border rounded">
+<!-- Parameter Sensitivity Section -->
+<section class="lg:col-span-5 bg-system-surface flex flex-col">
+<div class="p-6 border-b border-system-border">
+<h2 class="font-headline-sm text-headline-sm text-primary">Parameter Sensitivity</h2>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-2 uppercase">Real-time What-If Analysis</p>
+</div>
+<div class="p-6 flex-grow flex flex-col gap-8">
+<!-- Row 1 -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps uppercase text-on-surface">Monthly SIP</span>
+<svg class="w-12 h-4 mr-2" fill="none" viewbox="0 0 48 16" xmlns="http://www.w3.org/2000/svg"><path d="M0 12L8 10L16 13L24 8L32 11L40 4L48 6" stroke="#5EEAD4" stroke-width="1"></path></svg><span class="font-data-mono text-data-mono tabular-nums text-system-teal">84.2%</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="84"/>
+<div class="flex justify-between font-data-mono text-[10px] text-on-surface-variant">
+<span>$1K</span>
+<span>$10K</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps uppercase text-on-surface">Initial Investment</span>
+<svg class="w-12 h-4 mr-2" fill="none" viewbox="0 0 48 16" xmlns="http://www.w3.org/2000/svg"><path d="M0 14L12 12L24 13L36 9L48 10" stroke="#5EEAD4" stroke-width="1"></path></svg><span class="font-data-mono text-data-mono tabular-nums text-system-teal">76.5%</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="45"/>
+<div class="flex justify-between font-data-mono text-[10px] text-on-surface-variant">
+<span>$50K</span>
+<span>$500K</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps uppercase text-on-surface">Target Date</span>
+<svg class="w-12 h-4 mr-2" fill="none" viewbox="0 0 48 16" xmlns="http://www.w3.org/2000/svg"><path d="M0 15L10 14L20 12L30 8L40 4L48 2" stroke="#5EEAD4" stroke-width="1"></path></svg><span class="font-data-mono text-data-mono tabular-nums text-system-teal">91.0%</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="91"/>
+<div class="flex justify-between font-data-mono text-[10px] text-on-surface-variant">
+<span>2025</span>
+<span>2055</span>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps uppercase text-on-surface">Volatility Assumption</span>
+<svg class="w-12 h-4 mr-2" fill="none" viewbox="0 0 48 16" xmlns="http://www.w3.org/2000/svg"><path d="M0 8L8 12L16 6L24 14L32 4L40 10L48 8" stroke="#5EEAD4" stroke-width="1"></path></svg><span class="font-data-mono text-data-mono tabular-nums text-system-amber">62.8%</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="62"/>
+<div class="flex justify-between font-data-mono text-[10px] text-on-surface-variant">
+<span>Low (8%)</span>
+<span>High (24%)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Scenario Stress Test Section -->
+<section class="lg:col-span-7 bg-system-surface flex flex-col">
+<div class="p-6 border-b border-system-border">
+<h2 class="font-data-mono text-data-mono uppercase text-on-surface-variant tracking-wider">Stress Test Protocols</h2>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<!-- Toggles -->
+<div class="flex flex-wrap gap-6 mb-12">
+<button class="font-data-mono text-data-mono text-on-surface-variant hover:text-on-surface transition-colors">Normal</button>
+<button class="font-data-mono text-data-mono text-system-amber font-bold border-b border-system-amber pb-1">2008-style Crash</button>
+<button class="font-data-mono text-data-mono text-on-surface-variant hover:text-on-surface transition-colors">High Inflation</button>
+<button class="font-data-mono text-data-mono text-on-surface-variant hover:text-on-surface transition-colors">Recession</button>
+<button class="font-data-mono text-data-mono text-on-surface-variant hover:text-on-surface transition-colors">Custom</button>
+</div>
+<!-- Probability Readout -->
+<div class="flex items-center justify-center gap-12 my-auto">
+<div class="flex flex-col items-center">
+<span class="font-label-caps text-label-caps uppercase text-system-teal mb-4">Normal</span>
+<div class="font-hero-num text-hero-num text-system-teal tabular-nums">84<span class="text-[32px]">%</span></div>
+</div>
+<div class="flex items-center justify-center w-24">
+<div class="h-[1px] w-full bg-system-amber relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 border-t-[4px] border-t-transparent border-l-[6px] border-l-system-amber border-b-[4px] border-b-transparent"></div>
+</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-label-caps text-label-caps uppercase text-system-amber mb-4">Stressed</span>
+<div class="font-hero-num text-hero-num text-system-amber tabular-nums">67<span class="text-[32px]">%</span></div>
+</div>
+</div>
+<!-- Visualization Detail (Decorative) -->
+<div class="mt-auto pt-12 border-t border-system-border grid grid-cols-3 gap-px bg-system-border">
+<div class="bg-system-surface p-4">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-2">MAX DRAWDOWN</div>
+<div class="font-data-mono text-data-mono text-system-amber">-38.4%</div>
+</div>
+<div class="bg-system-surface p-4">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-2">RECOVERY TIME</div>
+<div class="font-data-mono text-data-mono text-on-surface">4.2 YRS</div>
+</div>
+<div class="bg-system-surface p-4">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-2">SHARPE RATIO</div>
+<div class="font-data-mono text-data-mono text-system-teal">0.84</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant docked full-width bottom-0 mt-auto">
+<div class="flex justify-between items-center w-full px-container-padding py-2">
+<div class="font-label-caps text-label-caps text-on-surface-variant">© 2024 FundCast Precision Instruments. Internal Use Only.</div>
+<div class="flex items-center gap-6">
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-on-surface transition-all duration-75" href="#">Documentation</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-on-surface transition-all duration-75" href="#">Support</a>
+<a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-on-surface transition-all duration-75" href="#">System Status</a>
+</div>
+</div>
+</footer>
+</body></html>

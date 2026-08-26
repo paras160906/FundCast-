@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FundCast Results Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Space+Mono&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            appDark: '#0B0E11',
+            appTeal: '#14b8a6',
+            appGray: '#374151',
+            appText: '#e5e7eb',
+            appMuted: '#9ca3af'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Newsreader', 'serif'],
+            mono: ['Space Mono', 'monospace'],
+          },
+          borderWidth: {
+            '1': '1px'
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-utilities">
+    body {
+      background-color: #0B0E11;
+      color: #e5e7eb;
+      font-family: 'Inter', sans-serif;
+    }
+    .hairline-border {
+      border-color: #374151; /* Gray 700 */
+      border-width: 1px;
+    }
+    .hairline-border-b { border-bottom-width: 1px; border-color: #374151; }
+    .hairline-border-t { border-top-width: 1px; border-color: #374151; }
+    .hairline-border-r { border-right-width: 1px; border-color: #374151; }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+<!-- BEGIN: Top Navigation -->
+<nav class="w-full flex items-center justify-between px-6 py-4 hairline-border-b bg-appDark">
+<div class="flex items-center gap-2">
+<span class="font-mono text-sm tracking-widest text-appTeal font-bold">PRECISION_CORE</span>
+<span class="text-xs text-appMuted px-2 py-1 bg-gray-800 rounded-sm">V1</span>
+</div>
+<div class="hidden md:flex gap-8 text-sm font-mono tracking-wider text-appMuted">
+<a class="hover:text-appText transition-colors" href="#">MODELS</a>
+<a class="hover:text-appText transition-colors" href="#">SCENARIOS</a>
+<a class="hover:text-appText transition-colors" href="#">SIGNALS</a>
+<a class="hover:text-appText transition-colors" href="#">AUDIT</a>
+</div>
+<div>
+<button class="px-4 py-1.5 text-xs font-mono border-1 border-appTeal text-appTeal hover:bg-appTeal hover:text-appDark transition-colors">SYNC</button>
+</div>
+</nav>
+<!-- END: Top Navigation -->
+<main class="flex-grow">
+<!-- BEGIN: Hero Probability Chart -->
+<section class="relative w-full h-[60vh] min-h-[400px] overflow-hidden bg-appDark border-b-1 hairline-border">
+<!-- Background Chart Image -->
+<img alt="Probabilistic wealth projection chart" class="absolute inset-0 w-full h-full object-cover object-center opacity-80" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<!-- Overlay Elements -->
+<div class="absolute inset-0 z-10 pointer-events-none">
+<!-- Goal Line -->
+<div class="absolute top-[40%] left-0 right-0 border-t border-dashed border-appMuted opacity-50"></div>
+<div class="absolute top-[40%] right-8 -mt-6 text-appMuted font-mono text-xs">GOAL: ₹50L</div>
+<!-- 84% Probability Annotation -->
+<div class="absolute top-[48%] right-[15%] text-6xl md:text-8xl font-serif text-appTeal -translate-y-1/2">
+          84%
+        </div>
+</div>
+</section>
+<!-- END: Hero Probability Chart -->
+<!-- BEGIN: Data Strip -->
+<section class="w-full border-b-1 hairline-border bg-appDark">
+<div class="max-w-7xl mx-auto px-4 lg:px-8">
+<div class="flex flex-col md:flex-row items-center justify-between py-4 font-mono text-sm tracking-wide text-appText divide-y md:divide-y-0 md:divide-x divide-appGray">
+<div class="w-full md:w-1/4 py-2 md:py-0 text-center md:text-left md:pr-4 flex justify-between md:block">
+<span class="text-appMuted">Goal:</span> <span class="font-serif text-lg">₹50L</span>
+</div>
+<div class="w-full md:w-1/4 py-2 md:py-0 text-center md:px-4 flex justify-between md:block">
+<span class="text-appMuted">Timeline:</span> <span class="font-serif text-lg">8 Yrs</span>
+</div>
+<div class="w-full md:w-1/4 py-2 md:py-0 text-center md:px-4 flex justify-between md:block">
+<span class="text-appMuted">Monthly SIP:</span> <span class="font-serif text-lg">₹30K</span>
+</div>
+<div class="w-full md:w-1/4 py-2 md:py-0 text-center md:text-right md:pl-4 flex justify-between md:block">
+<span class="text-appMuted">Risk:</span> <span class="font-serif text-lg">Moderate</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Data Strip -->
+<div class="max-w-7xl mx-auto px-4 lg:px-8 py-12 flex flex-col gap-16">
+<!-- BEGIN: Comparison Section -->
+<section>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Conservative (P90) -->
+<div class="pt-4 border-t-1 hairline-border flex flex-col gap-2">
+<h3 class="font-mono text-xs tracking-widest text-appMuted uppercase">Conservative (P90)</h3>
+<p class="font-serif text-4xl text-appText">₹42.8L</p>
+</div>
+<!-- Expected (P50) -->
+<div class="pt-4 border-t-1 hairline-border border-appTeal flex flex-col gap-2 relative">
+<!-- Indicator for primary metric -->
+<div class="absolute top-0 left-0 w-2 h-2 bg-appTeal -mt-[4px] -ml-[4px] rounded-full"></div>
+<h3 class="font-mono text-xs tracking-widest text-appTeal uppercase">Expected (P50)</h3>
+<p class="font-serif text-4xl text-appTeal">₹61.2L</p>
+</div>
+<!-- Optimistic (P10) -->
+<div class="pt-4 border-t-1 hairline-border flex flex-col gap-2">
+<h3 class="font-mono text-xs tracking-widest text-appMuted uppercase">Optimistic (P10)</h3>
+<p class="font-serif text-4xl text-appText">₹83.5L</p>
+</div>
+</div>
+</section>
+<!-- END: Comparison Section -->
+<!-- BEGIN: Asset Allocation -->
+<section class="flex flex-col gap-4">
+<h3 class="font-mono text-xs tracking-widest text-appMuted uppercase">Asset Allocation</h3>
+<!-- Horizontal Stacked Bar -->
+<div class="w-full h-8 flex overflow-hidden border-1 hairline-border">
+<div class="bg-blue-600/80 h-full flex items-center justify-center font-mono text-xs text-white" style="width: 60%;" title="Equity">60%</div>
+<div class="bg-purple-600/80 h-full flex items-center justify-center font-mono text-xs text-white border-l-1 hairline-border" style="width: 25%;" title="Debt">25%</div>
+<div class="bg-yellow-600/80 h-full flex items-center justify-center font-mono text-xs text-white border-l-1 hairline-border" style="width: 10%;" title="Gold">10%</div>
+<div class="bg-gray-600/80 h-full flex items-center justify-center font-mono text-xs text-white border-l-1 hairline-border" style="width: 5%;" title="Cash">5%</div>
+</div>
+<!-- Legend -->
+<div class="flex gap-6 font-mono text-xs text-appMuted mt-2">
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-blue-600/80 block border-1 hairline-border"></span>Equity</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-purple-600/80 block border-1 hairline-border"></span>Debt</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-yellow-600/80 block border-1 hairline-border"></span>Gold</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-gray-600/80 block border-1 hairline-border"></span>Cash</div>
+</div>
+</section>
+<!-- END: Asset Allocation -->
+<!-- BEGIN: FAQ Expandable -->
+<section class="border-t-1 border-b-1 hairline-border py-4 mt-8">
+<details class="group cursor-pointer">
+<summary class="font-mono text-sm tracking-wide text-appText list-none flex justify-between items-center outline-none">
+            Why is my probability 84%?
+            <span class="text-appMuted font-mono text-lg group-open:hidden">+</span>
+<span class="text-appMuted font-mono text-lg hidden group-open:block">-</span>
+</summary>
+<div class="pt-4 font-sans text-sm text-appMuted leading-relaxed">
+<p>The 84% probability indicates that out of 10,000 simulated market scenarios, your current investment plan achieves or exceeds the ₹50L goal in 8,400 of them. This is primarily driven by your high equity allocation and extended time horizon, which statistically favors compounding growth despite short-term volatility.</p>
+</div>
+</details>
+</section>
+<!-- END: FAQ Expandable -->
+</div>
+</main>
+<!-- BEGIN: Footer -->
+<footer class="w-full border-t-1 hairline-border bg-appDark py-6 px-6 mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-appMuted tracking-wider">
+<div>© 2024 STRAT_OS. All rights reserved.</div>
+<div class="flex gap-6">
+<a class="hover:text-appText transition-colors uppercase" href="#">Terms</a>
+<a class="hover:text-appText transition-colors uppercase" href="#">Privacy</a>
+<a class="hover:text-appText transition-colors uppercase" href="#">Documentation</a>
+</div>
+<div>SYS_STAT: <span class="text-green-500">OPTIMAL</span></div>
+</div>
+</footer>
+<!-- END: Footer -->
+</body></html>

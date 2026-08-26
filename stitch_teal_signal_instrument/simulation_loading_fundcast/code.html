@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FundCast - Simulation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#2a1700",
+                      "secondary": "#ffb95f",
+                      "primary": "#b5fff0",
+                      "outline": "#859490",
+                      "on-tertiary-fixed-variant": "#5d4200",
+                      "on-primary-fixed-variant": "#005047",
+                      "on-tertiary-fixed": "#261900",
+                      "secondary-fixed-dim": "#ffb95f",
+                      "inverse-primary": "#006b5e",
+                      "on-tertiary-container": "#775600",
+                      "surface-variant": "#2f3634",
+                      "surface-bright": "#343b39",
+                      "secondary-fixed": "#ffddb8",
+                      "error-container": "#93000a",
+                      "surface-container": "#1a211f",
+                      "on-primary-fixed": "#00201b",
+                      "on-surface-variant": "#bbcac5",
+                      "surface-container-highest": "#2f3634",
+                      "surface-tint": "#4ddcc6",
+                      "on-background": "#dde4e1",
+                      "on-error": "#690005",
+                      "primary-fixed-dim": "#4ddcc6",
+                      "on-tertiary": "#412d00",
+                      "on-secondary-container": "#5b3800",
+                      "on-secondary": "#472a00",
+                      "tertiary": "#ffefd7",
+                      "on-primary": "#003730",
+                      "secondary-container": "#ee9800",
+                      "surface-container-low": "#161d1b",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "surface": "#0e1513",
+                      "on-primary-container": "#00675b",
+                      "inverse-surface": "#dde4e1",
+                      "surface-container-high": "#252b2a",
+                      "background": "#0e1513",
+                      "tertiary-fixed-dim": "#f0bf60",
+                      "on-error-container": "#ffdad6",
+                      "primary-container": "#5eead4",
+                      "surface-dim": "#0e1513",
+                      "primary-fixed": "#6ef9e2",
+                      "surface-container-lowest": "#090f0e",
+                      "inverse-on-surface": "#2b3230",
+                      "on-surface": "#dde4e1",
+                      "tertiary-container": "#ffcd6c",
+                      "tertiary-fixed": "#ffdea5",
+                      "outline-variant": "#3c4946",
+                      "error": "#ffb4ab"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "element-gap": "12px",
+                      "container-padding": "24px",
+                      "unit": "4px",
+                      "gutter": "1px",
+                      "module-margin": "20px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "IBM Plex Sans"
+                      ],
+                      "headline-sm": [
+                              "Newsreader"
+                      ],
+                      "data-mono": [
+                              "IBM Plex Sans"
+                      ],
+                      "headline-lg": [
+                              "Newsreader"
+                      ],
+                      "hero-num": [
+                              "Newsreader"
+                      ],
+                      "body-md": [
+                              "IBM Plex Sans"
+                      ],
+                      "body-lg": [
+                              "IBM Plex Sans"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "hero-num": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #0B0E11; /* Enforce global canvas color */
+            color: #dde4e1; /* Base text color */
+        }
+        
+        .terminal-line {
+            opacity: 0;
+            display: none; /* Hide initially */
+        }
+        
+        .terminal-line.active {
+            display: flex;
+            opacity: 1;
+            color: #b5fff0; /* Primary/Teal for active */
+        }
+        
+        .terminal-line.completed {
+            display: flex;
+            opacity: 1;
+            color: #7A8290; /* Dimmed completed color */
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 14px;
+            background-color: #b5fff0;
+            margin-left: 8px;
+            animation: blink 1s step-end infinite;
+        }
+        
+        .terminal-line.completed .cursor {
+            display: none;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Enforce strict layout constraints */
+        .module-border {
+            border: 1px solid #2A2F38;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md overflow-hidden relative selection:bg-primary selection:text-on-primary">
+<!-- WebGL Shader Background -->
+<div class="fixed inset-0 z-0 opacity-40 pointer-events-none">
+
+</div>
+<!-- TopAppBar -->
+<header class="relative z-50 flex justify-between items-center w-full px-container-padding h-12 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tighter text-on-surface dark:text-on-surface">PRECISION_CORE_V1</span>
+</div>
+<nav class="hidden md:flex items-center gap-container-padding h-full">
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps" href="#">Models</a>
+<!-- Active State Navigation -->
+<a class="h-full flex items-center text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-2 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps opacity-80" href="#">Scenarios</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps" href="#">Signals</a>
+<a class="h-full flex items-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-150 font-label-caps text-label-caps" href="#">Audit</a>
+</nav>
+<div class="flex items-center gap-element-gap text-on-surface-variant dark:text-on-surface-variant">
+<button class="hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">cloud_download</span>
+</button>
+<button class="hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex items-center relative z-10 px-container-padding lg:px-24">
+<!-- Terminal Status Block -->
+<div class="w-full max-w-2xl bg-surface/90 backdrop-blur-sm module-border p-container-padding">
+<div class="border-b module-border pb-element-gap mb-element-gap flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SYS_EXEC // SIM_INIT</span>
+<span class="font-data-mono text-data-mono text-primary animate-pulse">[PRC]</span>
+</div>
+<div class="font-data-mono text-data-mono flex flex-col gap-unit tracking-wide" id="terminal-output">
+<div class="terminal-line" id="line-1">
+<span>&gt; Analyzing historical market behavior...</span><span class="cursor"></span>
+</div>
+<div class="terminal-line" id="line-2">
+<span>&gt; Generating 10,000 scenarios...</span><span class="cursor"></span>
+</div>
+<div class="terminal-line" id="line-3">
+<span>&gt; Applying portfolio correlations...</span><span class="cursor"></span>
+</div>
+<div class="terminal-line" id="line-4">
+<span>&gt; Stress testing your goal...</span><span class="cursor"></span>
+</div>
+<div class="terminal-line" id="line-5">
+<span>&gt; Calculating probability of success...</span><span class="cursor"></span>
+</div>
+</div>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lines = [
+                document.getElementById('line-1'),
+                document.getElementById('line-2'),
+                document.getElementById('line-3'),
+                document.getElementById('line-4'),
+                document.getElementById('line-5')
+            ];
+            
+            let currentLine = 0;
+            
+            function processNextLine() {
+                if (currentLine > 0) {
+                    // Mark previous line as completed
+                    lines[currentLine - 1].classList.remove('active');
+                    lines[currentLine - 1].classList.add('completed');
+                }
+                
+                if (currentLine < lines.length) {
+                    // Activate current line
+                    lines[currentLine].classList.add('active');
+                    
+                    // Random delay between 800ms and 2000ms for simulation effect
+                    const delay = Math.floor(Math.random() * 1200) + 800;
+                    
+                    setTimeout(() => {
+                        currentLine++;
+                        processNextLine();
+                    }, delay);
+                } else {
+                     // All done - optional: redirect or show final state
+                     setTimeout(() => {
+                         const prcStatus = document.querySelector('.animate-pulse');
+                         if(prcStatus) {
+                             prcStatus.classList.remove('animate-pulse');
+                             prcStatus.classList.add('text-secondary');
+                             prcStatus.textContent = '[RDY]';
+                         }
+                     }, 500);
+                }
+            }
+            
+            // Start simulation after initial small delay
+            setTimeout(processNextLine, 500);
+        });
+    </script>
+</body></html>

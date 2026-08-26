@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Risk Assessment - Q3</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#ffdad6",
+                      "tertiary": "#ffefd7",
+                      "surface-container": "#1a211f",
+                      "primary-container": "#5eead4",
+                      "tertiary-fixed": "#ffdea5",
+                      "on-tertiary-fixed-variant": "#5d4200",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "surface-container-high": "#252b2a",
+                      "surface-dim": "#0e1513",
+                      "on-primary-fixed": "#00201b",
+                      "on-primary": "#003730",
+                      "on-secondary-container": "#5b3800",
+                      "inverse-on-surface": "#2b3230",
+                      "surface-container-low": "#161d1b",
+                      "on-error": "#690005",
+                      "inverse-primary": "#006b5e",
+                      "outline-variant": "#3c4946",
+                      "on-secondary-fixed": "#2a1700",
+                      "surface-variant": "#2f3634",
+                      "on-tertiary": "#412d00",
+                      "on-tertiary-fixed": "#261900",
+                      "inverse-surface": "#dde4e1",
+                      "secondary-fixed-dim": "#ffb95f",
+                      "on-surface": "#dde4e1",
+                      "secondary-container": "#ee9800",
+                      "surface-container-lowest": "#090f0e",
+                      "outline": "#859490",
+                      "error-container": "#93000a",
+                      "error": "#ffb4ab",
+                      "primary-fixed-dim": "#4ddcc6",
+                      "on-surface-variant": "#bbcac5",
+                      "secondary-fixed": "#ffddb8",
+                      "tertiary-fixed-dim": "#f0bf60",
+                      "surface-tint": "#4ddcc6",
+                      "surface-bright": "#343b39",
+                      "on-background": "#dde4e1",
+                      "on-primary-container": "#00675b",
+                      "on-tertiary-container": "#775600",
+                      "primary-fixed": "#6ef9e2",
+                      "primary": "#b5fff0",
+                      "on-secondary": "#472a00",
+                      "secondary": "#ffb95f",
+                      "background": "#0e1513",
+                      "surface-container-highest": "#2f3634",
+                      "tertiary-container": "#ffcd6c",
+                      "surface": "#0e1513",
+                      "on-primary-fixed-variant": "#005047"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "element-gap": "12px",
+                      "module-margin": "20px",
+                      "gutter": "1px",
+                      "unit": "4px",
+                      "container-padding": "24px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "IBM Plex Sans"
+                      ],
+                      "data-mono": [
+                              "IBM Plex Sans"
+                      ],
+                      "body-lg": [
+                              "IBM Plex Sans"
+                      ],
+                      "headline-sm": [
+                              "Newsreader"
+                      ],
+                      "headline-lg": [
+                              "Newsreader"
+                      ],
+                      "body-md": [
+                              "IBM Plex Sans"
+                      ],
+                      "hero-num": [
+                              "Newsreader"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "hero-num": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0B0E11; /* Enforcing exact brand base color */
+        }
+        .bg-surface-module {
+            background-color: #141920; /* Enforcing module surface color */
+        }
+        .border-hairline {
+            border-color: #2A2F38; /* Enforcing 1px separation color */
+        }
+        /* Hide scrollbar for clean aesthetic */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen flex flex-col font-body-md antialiased overflow-x-hidden">
+<!-- Progress Bar (100% Teal) -->
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="h-full bg-primary-container w-full" style="width: 100%;"></div>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col justify-center items-center px-container-padding py-12 md:py-24">
+<div class="w-full max-w-2xl flex flex-col items-center border border-hairline bg-surface-module p-8 md:p-12 relative overflow-hidden group">
+<!-- Subtle Technical Grid Overlay inside Module (Cosmetic) -->
+<div class="absolute inset-0 pointer-events-none opacity-5" style="background-image: linear-gradient(#2A2F38 1px, transparent 1px), linear-gradient(90deg, #2A2F38 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- Top Indicator -->
+<div class="w-full flex justify-between items-center mb-12 border-b border-hairline pb-4 relative z-10">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">SEQ. 03</span>
+<span class="font-data-mono text-data-mono text-outline">HORIZON</span>
+</div>
+<!-- Question Headline -->
+<h1 class="font-headline-lg text-headline-lg text-on-surface text-center mb-16 relative z-10">
+                How long can you stay invested?
+            </h1>
+<!-- Options Stack -->
+<div class="w-full flex flex-col gap-gutter relative z-10 bg-hairline"> <!-- Gap gutter relies on bg color to form lines if needed, but we use strict borders -->
+<!-- Option 1 -->
+<button class="w-full py-4 px-6 border border-hairline bg-transparent hover:bg-surface-variant text-on-surface hover:text-primary-container font-data-mono text-data-mono flex justify-between items-center transition-colors duration-150 group/btn focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<span>&lt;3 years</span>
+<span class="material-symbols-outlined text-outline group-hover/btn:text-primary-container text-opacity-0 group-hover/btn:text-opacity-100 transition-opacity duration-150 text-[18px]">arrow_forward</span>
+</button>
+<!-- Option 2 -->
+<button class="w-full py-4 px-6 border border-hairline bg-transparent hover:bg-surface-variant text-on-surface hover:text-primary-container font-data-mono text-data-mono flex justify-between items-center transition-colors duration-150 group/btn focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<span>3-5 years</span>
+<span class="material-symbols-outlined text-outline group-hover/btn:text-primary-container text-opacity-0 group-hover/btn:text-opacity-100 transition-opacity duration-150 text-[18px]">arrow_forward</span>
+</button>
+<!-- Option 3 -->
+<button class="w-full py-4 px-6 border border-hairline bg-transparent hover:bg-surface-variant text-on-surface hover:text-primary-container font-data-mono text-data-mono flex justify-between items-center transition-colors duration-150 group/btn focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<span>5-10 years</span>
+<span class="material-symbols-outlined text-outline group-hover/btn:text-primary-container text-opacity-0 group-hover/btn:text-opacity-100 transition-opacity duration-150 text-[18px]">arrow_forward</span>
+</button>
+<!-- Option 4 -->
+<button class="w-full py-4 px-6 border border-hairline bg-transparent hover:bg-surface-variant text-on-surface hover:text-primary-container font-data-mono text-data-mono flex justify-between items-center transition-colors duration-150 group/btn focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<span>10+ years</span>
+<span class="material-symbols-outlined text-outline group-hover/btn:text-primary-container text-opacity-0 group-hover/btn:text-opacity-100 transition-opacity duration-150 text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Navigation Shell Footer (per JSON) -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-4 flex flex-col md:flex-row justify-between items-center px-module-margin gap-4 mt-auto">
+<div class="font-label-caps text-label-caps text-on-surface tracking-widest">
+            © 2024 FUNDCAST PRECISION INSTRUMENTS. ALL RIGHTS RESERVED.
+        </div>
+<div class="flex gap-6">
+<a class="font-data-mono text-data-mono text-outline hover:text-on-surface transition-opacity duration-100 uppercase" href="#">TERMINAL</a>
+<a class="font-data-mono text-data-mono text-outline hover:text-on-surface transition-opacity duration-100 uppercase" href="#">PROTOCOL</a>
+<a class="font-data-mono text-data-mono text-outline hover:text-on-surface transition-opacity duration-100 uppercase" href="#">API</a>
+<a class="font-data-mono text-data-mono text-outline hover:text-on-surface transition-opacity duration-100 uppercase" href="#">LEGAL</a>
+</div>
+</footer>
+</body></html>
